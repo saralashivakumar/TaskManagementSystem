@@ -3,11 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="api.SurveyInsightsTest">
+      <class name="Admin.AdminProfileNegativeTest">
         <methods>
-          <include name="testSurveyInsights"/>
+          <include name="tearDown"/>
+          <include name="verifyProfileUpdateNegative_TestDataInside"/>
+          <include name="setUp"/>
         </methods>
-      </class> <!-- api.SurveyInsightsTest -->
+      </class> <!-- Admin.AdminProfileNegativeTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

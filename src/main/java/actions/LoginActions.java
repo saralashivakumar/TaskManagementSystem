@@ -12,18 +12,33 @@ public class LoginActions {
     public LoginActions(SelfHealingDriver driver) {
         loginPage = new LoginPage(driver);
     }
-    public void loginAsAdmin() {
-
-        loginPage.login(
-                ConfigReader.getProperty("username"),
-                ConfigReader.getProperty("password"));
-    }
     
-    public boolean isLoginSuccessful() {
-        return loginPage.isLoginSuccessful();
+    public void loginAsAdmin() {
+        loginPage.login(
+            ConfigReader.getProperty("admin.username"),
+            ConfigReader.getProperty("admin.password")
+        );
     }
-    public void login(String username, String password) {
-        loginPage.login(username, password);
+
+    public void loginAsManager() {
+        loginPage.login(
+            ConfigReader.getProperty("manager.username"),
+            ConfigReader.getProperty("manager.password")
+        );
+    }
+
+    public void loginAsTeamLead() {
+        loginPage.login(
+            ConfigReader.getProperty("teamlead.username"),
+            ConfigReader.getProperty("teamlead.password")
+        );
+    }
+
+    public void loginAsUser() {
+        loginPage.login(
+            ConfigReader.getProperty("user.username"),
+            ConfigReader.getProperty("user.password")
+        );
     }
     
 }

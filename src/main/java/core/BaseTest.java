@@ -14,7 +14,7 @@ public class BaseTest {
 
         driver = DriverFactory.createDriver();
 
-        driver.get("http://172.30.0.250:9000/");
+        driver.get("http://172.21.1.114:3000");
     }
 
     @AfterMethod

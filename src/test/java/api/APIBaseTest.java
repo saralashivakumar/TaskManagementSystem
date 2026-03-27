@@ -1,12 +1,17 @@
 package api;
 
-import io.restassured.RestAssured;
 import org.testng.annotations.BeforeClass;
+import io.restassured.RestAssured;
+import utils.ConfigReader;
 
 public class APIBaseTest {
 
     @BeforeClass
     public void setup() {
-        RestAssured.baseURI = "https://api.restful-api.dev";
+
+        // 🔥 Get base URL from api_config.properties
+        RestAssured.baseURI = ConfigReader.getAPI("baseUrl");
+
+        System.out.println("Base URL: " + RestAssured.baseURI);
     }
 }

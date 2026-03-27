@@ -16,8 +16,8 @@ public class LoginPage extends BasePage {
 	    super(driver);
 	}
 
-    By username = By.xpath("//input[@id='UserId']");
-    By password = By.xpath("//input[@id='Password']");
+    By username = By.xpath("//input[@id='email']");
+    By password = By.xpath("//input[@id='password']");
     By loginBtn = By.xpath("//button[@type='submit']");
 
     public void login(String user, String pass) {

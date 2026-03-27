@@ -9,15 +9,17 @@ import static io.restassured.RestAssured.*;
 public class ApiClient {
 
     static {
-        baseURI = "http://172.21.0.77:1333"; // ✅ ADD THIS
+        baseURI = "https://tmsbackend.brihaspathi.com"; // ✅ FIXED
     }
 
+    // ✅ GET
     public static Response get(String endpoint) {
         return given()
                 .when()
                 .get(endpoint);
     }
 
+    // ✅ GET with headers
     public static Response get(String endpoint, Map<String, String> headers) {
         return given()
                 .headers(headers)
@@ -25,6 +27,7 @@ public class ApiClient {
                 .get(endpoint);
     }
 
+    // ✅ POST
     public static Response post(String endpoint, Object body) {
         return given()
                 .header("Content-Type", "application/json")
@@ -33,6 +36,7 @@ public class ApiClient {
                 .post(endpoint);
     }
 
+    // ✅ POST with headers
     public static Response post(String endpoint, Object body, Map<String, String> headers) {
         return given()
                 .headers(headers)
@@ -41,6 +45,7 @@ public class ApiClient {
                 .post(endpoint);
     }
 
+    // ✅ PUT
     public static Response put(String endpoint, Object body) {
         return given()
                 .header("Content-Type", "application/json")
@@ -49,6 +54,7 @@ public class ApiClient {
                 .put(endpoint);
     }
 
+    // ✅ PATCH
     public static Response patch(String endpoint, Object body) {
         return given()
                 .header("Content-Type", "application/json")
@@ -57,12 +63,14 @@ public class ApiClient {
                 .patch(endpoint);
     }
 
+    // ✅ DELETE
     public static Response delete(String endpoint) {
         return given()
                 .when()
                 .delete(endpoint);
     }
 
+    // ✅ DELETE with headers
     public static Response delete(String endpoint, Map<String, String> headers) {
         return given()
                 .headers(headers)
