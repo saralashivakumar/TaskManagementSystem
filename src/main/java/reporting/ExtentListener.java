@@ -9,12 +9,20 @@ import com.aventstack.extentreports.ExtentTest;
 
 public class ExtentListener implements ITestListener {
 
-    ExtentReports extent = ExtentManager.getReporter();
+    // ✅ Initialize directly (fix for empty report issue)
+    private static ExtentReports extent = ExtentManager.getReporter();
+
+    @Override
+    public void onStart(ITestContext context) {
+        System.out.println("🚀 Extent Report Started");
+    }
 
     @Override
     public void onTestStart(ITestResult result) {
         ExtentTest test = extent.createTest(result.getMethod().getMethodName());
         ExtentTestManager.setTest(test);
+
+        test.info("🚀 Test Started: " + result.getMethod().getMethodName());
     }
 
     @Override
@@ -35,6 +43,7 @@ public class ExtentListener implements ITestListener {
 
     @Override
     public void onFinish(ITestContext context) {
-        extent.flush(); // 🔥 THIS GENERATES REPORT
+        extent.flush();   // ✅ VERY IMPORTANT
+        System.out.println("📊 Extent Report Generated");
     }
 }

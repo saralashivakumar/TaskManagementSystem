@@ -12,9 +12,16 @@ public class BaseTest {
     @BeforeMethod
     public void setUp() {
 
+        try {
+            System.out.println("Waiting for Healenium backend to be ready...");
+            Thread.sleep(15000); // 🔥 VERY IMPORTANT (15 sec wait)
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         driver = DriverFactory.createDriver();
 
-        driver.get("http://172.21.1.114:3000");
+        driver.get("https://hrms.s6h.in/");
     }
 
     @AfterMethod

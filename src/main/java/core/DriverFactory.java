@@ -21,7 +21,7 @@ public class DriverFactory {
 
             WebDriver delegate = new ChromeDriver();
 
-            // Wrap Selenium driver with Healenium
+            // ✅ Direct creation (NO retry logic)
             driver = SelfHealingDriver.create(delegate);
 
             driver.manage().window().maximize();

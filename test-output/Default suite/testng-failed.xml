@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Admin.AdminProfileNegativeTest">
+      <class name="Admin.AdminProfileTest">
         <methods>
           <include name="tearDown"/>
-          <include name="verifyProfileUpdateNegative_TestDataInside"/>
           <include name="setUp"/>
+          <include name="adminProfileUpdate" invocation-numbers="0"/>
         </methods>
-      </class> <!-- Admin.AdminProfileNegativeTest -->
+      </class> <!-- Admin.AdminProfileTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

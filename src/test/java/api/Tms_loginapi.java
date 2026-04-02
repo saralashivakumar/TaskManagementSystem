@@ -8,7 +8,7 @@ import org.testng.Reporter;
 import java.util.Map;
 public class Tms_loginapi extends APIBaseTest {
 
-	@Test(enabled = false)
+	@Test
 	public void createUserTest() {
 
 	    // Step 1: Read test data

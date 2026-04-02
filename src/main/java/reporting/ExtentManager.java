@@ -5,11 +5,11 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
 public class ExtentManager {
-
+	private static ExtentReports extent;
     public static ExtentReports getReporter() {
-
+    	if (extent == null) {
         // 📁 Report Path
-        String path = System.getProperty("user.dir") + "/reports/ExtentReport.html";
+    		String path = System.getProperty("user.dir") + "/reports/ExtentReport.html";
 
         ExtentSparkReporter reporter = new ExtentSparkReporter(path);
 
@@ -398,9 +398,9 @@ public class ExtentManager {
         ); // end setJs
 
         // 🚀 Report Object
-        ExtentReports extent = new ExtentReports();
-        extent.attachReporter(reporter);
-
+        extent = new ExtentReports();
+                extent.attachReporter(reporter);
+               
         // 📌 System Info
         extent.setSystemInfo("Application",    "Market Place");
         extent.setSystemInfo("Module",         "Regression Testing");
@@ -411,7 +411,7 @@ public class ExtentManager {
         extent.setSystemInfo("OS",             System.getProperty("os.name"));
         extent.setSystemInfo("Java Version",   System.getProperty("java.version"));
         extent.setSystemInfo("Report Version", "v4.0.0");
-
+    	}
         return extent;
     }
 }

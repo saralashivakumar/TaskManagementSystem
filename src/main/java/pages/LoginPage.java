@@ -16,14 +16,24 @@ public class LoginPage extends BasePage {
 	    super(driver);
 	}
 
-    By username = By.xpath("//input[@id='email']");
-    By password = By.xpath("//input[@id='password']");
-    By loginBtn = By.xpath("//button[@type='submit']");
+    By username = By.xpath("//input[@id='txtUsername']");
+    By password = By.xpath("//input[@id='txtPassword']");
+    By loginBtn = By.xpath("(//input[@id='btnLogin'])");
 
     public void login(String user, String pass) {
 
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Wait for username
+        wait.until(ExpectedConditions.visibilityOfElementLocated(username));
         type(username, user);
+
+        // Wait for password
+        wait.until(ExpectedConditions.visibilityOfElementLocated(password));
         type(password, pass);
+
+        // Wait for button to be clickable
+        wait.until(ExpectedConditions.elementToBeClickable(loginBtn));
         click(loginBtn);
     }
     public boolean isLoginSuccessful() {
@@ -36,6 +46,7 @@ public class LoginPage extends BasePage {
             return false;
         }
     }
+    
     public void logout() throws InterruptedException {
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));

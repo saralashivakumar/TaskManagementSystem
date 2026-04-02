@@ -9,30 +9,13 @@ import io.restassured.response.Response;
 import services.AuthService;
 import reporting.ExtentListener;
 import reporting.ExtentTestManager;
+import apiutils.ResponseLogger;   // ✅ FIXED IMPORT
 
 @Listeners(ExtentListener.class)
 public class AuthTest {
 
+    // ✅ Service object (VERY IMPORTANT)
     AuthService service = new AuthService();
-
-    // 🔥 Common reusable method (Postman-like output)
-    public void printResponse(Response res) {
-
-        String body = res.asString();
-
-        System.out.println("\n====== API RESPONSE ======");
-        System.out.println("Status Code: " + res.getStatusCode());
-        System.out.println("Response Body:");
-        System.out.println(body);
-        System.out.println("==========================\n");
-
-        Reporter.log("Status Code: " + res.getStatusCode(), true);
-        Reporter.log(body, true);
-
-        // ✅ Extent Logs
-        ExtentTestManager.getTest().info("Status Code: " + res.getStatusCode());
-        ExtentTestManager.getTest().info("Response: " + body);
-    }
 
     @Test(priority = 1)
     public void loginTest() {
@@ -44,7 +27,6 @@ public class AuthTest {
 
             Reporter.log("Token: " + token, true);
 
-            // ✅ Extent
             ExtentTestManager.getTest().pass("Login SUCCESS ✅");
             ExtentTestManager.getTest().info("Token: " + token);
 
@@ -57,7 +39,6 @@ public class AuthTest {
 
             Reporter.log("Login Failed: " + e.getMessage(), true);
 
-            // ❌ Extent
             ExtentTestManager.getTest().fail("Login FAILED ❌");
             ExtentTestManager.getTest().fail(e.getMessage());
 
@@ -70,18 +51,14 @@ public class AuthTest {
 
         Response res = service.getMe();
 
-        printResponse(res);
+        // ✅ Common reusable logger
+        ResponseLogger.log(res);
 
         if (res.getStatusCode() == 200) {
-            System.out.println("GetMe SUCCESS ✅");
             ExtentTestManager.getTest().pass("GetMe SUCCESS ✅");
-
         } else if (res.getStatusCode() == 401) {
-            System.out.println("Unauthorized ❌");
             ExtentTestManager.getTest().fail("Unauthorized ❌");
-
         } else {
-            System.out.println("Unexpected Error ❌");
             ExtentTestManager.getTest().fail("Unexpected Error ❌");
         }
 
@@ -93,14 +70,11 @@ public class AuthTest {
 
         Response res = service.verifyOldPassword("Shiva@1609");
 
-        printResponse(res);
+        ResponseLogger.log(res);
 
         if (res.getStatusCode() == 200) {
-            System.out.println("Password Verified ✅");
             ExtentTestManager.getTest().pass("Password Verified ✅");
-
         } else if (res.getStatusCode() == 400) {
-            System.out.println("Wrong Password ❌");
             ExtentTestManager.getTest().fail("Wrong Password ❌");
         }
 
@@ -112,14 +86,11 @@ public class AuthTest {
 
         Response res = service.changePassword("Shiva@1609", "Shiva@1609");
 
-        printResponse(res);
+        ResponseLogger.log(res);
 
         if (res.getStatusCode() == 200) {
-            System.out.println("Password Changed ✅");
             ExtentTestManager.getTest().pass("Password Changed ✅");
-
         } else {
-            System.out.println("Change Password Failed ❌");
             ExtentTestManager.getTest().fail("Change Password Failed ❌");
         }
 
@@ -131,14 +102,11 @@ public class AuthTest {
 
         Response res = service.logout();
 
-        printResponse(res);
+        ResponseLogger.log(res);
 
         if (res.getStatusCode() == 200) {
-            System.out.println("Logout SUCCESS ✅");
             ExtentTestManager.getTest().pass("Logout SUCCESS ✅");
-
         } else {
-            System.out.println("Logout Failed ❌");
             ExtentTestManager.getTest().fail("Logout Failed ❌");
         }
 
@@ -150,19 +118,14 @@ public class AuthTest {
 
         Response res = service.forgotPassword("test@gmail.com");
 
-        printResponse(res);
+        ResponseLogger.log(res);
 
         if (res.getStatusCode() == 200) {
-            System.out.println("Email Sent ✅");
-            ExtentTestManager.getTest().pass("Email Sent ✅");
-
+            ExtentTestManager.getTest().pass("Email Sent");
         } else if (res.getStatusCode() == 404) {
-            System.out.println("Email Not Found ❌");
-            ExtentTestManager.getTest().fail("Email Not Found ❌");
-
+            ExtentTestManager.getTest().fail("Email Not Found");
         } else {
-            System.out.println("Other Error ❌");
-            ExtentTestManager.getTest().fail("Other Error ❌");
+            ExtentTestManager.getTest().fail("Other Error");
         }
 
         Assert.assertTrue(
